@@ -17,7 +17,7 @@ Once you have a user_build_options set, go to your terminal and run the followin
 ./configure
 ```
 
-This will run the configure Perl script which will bring up a series of options.  Enter the number that corresponds to the build option for your environment.  The `user_build_options` dile in the `full` directory should now match the configuration chosen when you ran the `configure` script.  
+This will run the configure Perl script which will bring up a series of options.  Enter the number that corresponds to the build option for your environment.  The `user_build_options` file in the `full` directory should now match the configuration chosen when you ran the `configure` script.  
 
 Load the appropriate modules (NetCDF and Fortran compiler).  Note that this tutorial uses the pgi compiler pgf90. Change the second command to match your compiler, as needed:
 
