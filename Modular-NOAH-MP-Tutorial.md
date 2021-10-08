@@ -46,3 +46,10 @@ You can examine model output in the `output.nc` file.  This requires [Panoply](h
 To reset, use the `make clean` command.  This will allow you to compile the code again with a new configuration.
 
 # Additional Modules
+## NOAH-MP: `modules/surface`
+The surface module runs using the same steps above with the `full` directory changed to `surface` where it appears.
+
+## NOAH-MP: `modules/surface_bmi`
+The surface_bmi module runs using the same steps above with two exceptions:
+1. the `full` directory should be changed to `surface_bmi` directory where it appears, and
+2. the line containing `./noahmp_refac.exe` should be changed to include the `namelist.input` file as follows `./noahmp_refac.exe namelist.input`
