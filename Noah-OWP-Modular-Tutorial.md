@@ -1,5 +1,3 @@
-# Noah-OWP-Modular Tutorial
-
 Noah-OWP-Modular presently requires only one external library, [NetCDF](https://www.unidata.ucar.edu/software/netcdf/), and a Fortran compiler.  You can install NetCDF using the link or through a package manager such as [Brew](https://brew.sh/). This tutorial example uses one of the pgi compilers, pgf90, for the Fortran compiler and walks through model compilation. 
 
 The first step is to clone the repository using the `git clone` command.  Next, set up a configuration file.  There are currently 4 build options in the `config` directory:
@@ -26,30 +24,21 @@ module load netcdf
 module load pgi
 ```
 
-Next, compile and link the model from the `full` directory using the `make` command:
+Next, compile and link the model using the `make` command in the main noah-owp-modular directory:
 
 ```
 make
 ```
 
-This will create `noahmp_refac.exe` in the `run` directory (noah-mp-modular/modules/full/run).
+This will create `noah_owp_modular.exe` in the `run` directory (noah-owp-modular/run).
 
 After the model is finished compiling and linking, navigate to the `run` directory and run the model:
 
 ```
 cd run/
-./noahmp_refac.exe
+./noah_owp_modular.exe
 ```
 
 You can examine model output in the `output.nc` file.  This requires [Panoply](https://www.giss.nasa.gov/tools/panoply/) or another NetCDF viewer.
 
 To reset, use the `make clean` command.  This will allow you to compile the code again with a new configuration.
-
-# Additional Modules
-## NOAH-MP: `modules/surface`
-The surface module runs using the same steps above with the `full` directory changed to `surface` where it appears.
-
-## NOAH-MP: `modules/surface_bmi`
-The surface_bmi module runs using the same steps above with two exceptions:
-1. the `full` directory should be changed to `surface_bmi` directory where it appears, and
-2. the line containing `./noahmp_refac.exe` should be changed to include the `namelist.input` file as follows `./noahmp_refac.exe namelist.input`
